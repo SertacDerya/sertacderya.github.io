@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sertaç Derya</title>
+
+<!--
+  ============================================================
+  EDITING GUIDE
+  ============================================================
+  • Header: name in <h1>, the intro <p>, and the contact links.
+  • EXPERIENCE / PROJECTS / TEACHING / EDUCATION  -> ".item" blocks.
+      Copy a block to add one. Structure:
+        <div class="item">
+          <div class="item-head">
+            <span class="role"><b>Org / Title</b> — role</span>
+            <span class="date">Mon YYYY – Mon YYYY</span>
+          </div>
+          <div class="meta">Location · extra note</div>   (optional)
+          <ul><li>bullet</li></ul>                        (optional)
+        </div>
+  • PUBLICATIONS -> ".pub" blocks. Your own name is wrapped in <b>.
+  • WRITING -> ".entry" links (the ">" rows). Set href to your post URL.
+  • TEACHING currently holds a placeholder — replace with real TA roles.
+  • CV link in the header points to "#": drop your PDF in and update it.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #fbfbf9;
+    --ink:       #1b1b1a;
+    --soft:      #41413c;   /* body bullets, slightly lighter ink */
+    --muted:     #9a9a90;
+    --rule:      #e8e7e1;
+    --accent:    #2748a0;
+    --accent-bg: #2748a012;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.6;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:12vh 28px 16vh;
+  }
+
+  /* ---------- header ---------- */
+  h1{
+    font-weight:500;
+    font-size:clamp(2.4rem, 6vw, 3.1rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin:0 0 1.1rem;
+  }
+  .intro{
+    font-size:1.05rem;
+    margin:0 0 1.2rem;
+    max-width:62ch;
+    color:var(--soft);
+  }
+  .intro b{ font-weight:600; color:var(--ink); }
+
+  .social{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--muted);
+    margin:0 0 1rem;
+  }
+  .social a{ color:var(--ink); text-decoration:none; }
+  .social a:hover{ color:var(--accent); }
+  .social .sep{ margin:0 0.5em; color:var(--rule); }
+
+  /* ---------- section headings ---------- */
+  h2{
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:0.76rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:3.1rem 0 1.1rem;
+    padding-bottom:0.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* ---------- CV item ---------- */
+  .item{ margin:0 0 1.5rem; }
+  .item-head{
+    display:flex;
+    align-items:baseline;
+    gap:1.2rem;
+  }
+  .item-head .role{ flex:1 1 auto; font-size:1.05rem; }
+  .item-head .role b{ font-weight:600; }
+  .item-head .date{
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    white-space:nowrap;
+    padding-top:0.2em;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    margin-top:0.25rem;
+    letter-spacing:0.01em;
+  }
+  .item ul{ list-style:none; margin:0.55rem 0 0; padding:0; }
+  .item li{
+    position:relative;
+    padding-left:1.25rem;
+    font-size:0.97rem;
+    color:var(--soft);
+    margin:0.32rem 0;
+  }
+  .item li::before{
+    content:"–";
+    position:absolute;
+    left:0.15rem;
+    color:var(--accent);
+  }
+
+  /* ---------- publications ---------- */
+  .pub{ margin:0 0 1.25rem; }
+  .pub-title{ font-size:1.03rem; font-weight:500; }
+  .pub-meta{
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    margin-top:0.25rem;
+    line-height:1.55;
+  }
+  .pub-meta b{ color:var(--soft); font-weight:500; }
+
+  /* ---------- writing index (">" rows) ---------- */
+  .list{ display:flex; flex-direction:column; }
+  .entry{
+    display:flex;
+    align-items:baseline;
+    gap:1.2rem;
+    text-decoration:none;
+    color:var(--ink);
+    padding:0.45rem 0.6rem 0.45rem 0;
+    border-radius:5px;
+    transition:background-color .18s ease;
+  }
+  .entry::before{
+    content:">";
+    font-family:var(--mono);
+    font-size:0.9em;
+    color:var(--accent);
+    flex:0 0 auto;
+    margin-left:0.5rem;
+    transition:transform .18s ease;
+  }
+  .entry .title{ flex:1 1 auto; }
+  .entry .date{
+    font-family:var(--mono);
+    font-size:0.73rem;
+    color:var(--muted);
+    flex:0 0 auto;
+    white-space:nowrap;
+    padding-top:0.15em;
+  }
+  .entry:hover{ background:var(--accent-bg); }
+  .entry:hover::before{ transform:translateX(3px); }
+  .entry:hover .title{ text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:var(--rule); }
+  .entry:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* ---------- load-in ---------- */
+  .wrap > *{ opacity:0; transform:translateY(6px); animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards; }
+  .wrap > *:nth-child(1){ animation-delay:.02s; }
+  .wrap > *:nth-child(2){ animation-delay:.06s; }
+  .wrap > *:nth-child(3){ animation-delay:.10s; }
+  .wrap > *:nth-child(n+4){ animation-delay:.13s; }
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .wrap > *{ animation:none; opacity:1; transform:none; }
+    .entry, .entry::before{ transition:none; }
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:560px){
+    body{ font-size:18px; }
+    .wrap{ padding:7vh 22px 11vh; }
+    .item-head{ flex-wrap:wrap; gap:0.2rem 1rem; }
+    .item-head .date{ flex-basis:100%; padding-top:0; }
+    .entry{ flex-wrap:wrap; gap:0.3rem 0.9rem; }
+    .entry .date{ flex-basis:100%; padding-left:1.4rem; padding-top:0; }
+  }
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <h1>Sertaç Derya</h1>
+
+  <p class="intro">
+    I'm a <b>Computer Engineering</b> master's student at Koç University.
+  </p>
+
+  <p class="social">
+    <a href="mailto:sertac1902@gmail.com">Email</a><span class="sep">|</span>
+    <a href="https://www.linkedin.com/in/sertac-derya">LinkedIn</a><span class="sep">|</span>
+    <a href="https://github.com/SertacDerya">GitHub</a><span class="sep">|</span>
+    <span>İstanbul, Türkiye</span>
+  </p>
+
+  <!-- ============ EDUCATION ============ -->
+  <h2>Education</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>MS, Computer Engineering</b> · Koç University</span>
+      <span class="date">Feb 2026 - Present</span>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>MS, Computer Engineering</b> · Bilkent University</span>
+      <span class="date">Sep 2025 - Feb 2026</span>
+    </div>
+  </div>
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>BS, Computer Engineering</b> · Bilkent University</span>
+      <span class="date">Aug 2021 - Jun 2025</span>
+    </div>
+    <div class="meta">CGPA 3.88 / 4.00</div>
+  </div>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <h2>Experience</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Turkish Aerospace Industries (TAI)</b> — SKY Discovery Intern</span>
+      <span class="date">Aug 2024 - Sep 2024</span>
+    </div>
+    <div class="meta">Ankara, Türkiye</div>
+    <ul>
+      <li>Built project-verification tooling to monitor DO-178C compliance and manage assurance cases.</li>
+      <li>Containerized the system with Docker so it could run consistently across different environments.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>National Taiwan University</b> — Research Intern</span>
+      <span class="date">Jul 2023 - Oct 2024</span>
+    </div>
+    <div class="meta">Taipei, Taiwan · Prof. Shih-Chun Lin · remote from Sep 2023</div>
+    <ul>
+      <li>Used graph-based methods to construct synchronization matrices for asynchronous massive access.</li>
+      <li>Wrote MATLAB simulations to validate the proposed theorems.</li>
+    </ul>
+  </div>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <h2>Publications</h2>
+
+  <div class="pub">
+    <div class="pub-title">Joint Delay and User Activity Detection in Asynchronous Massive Access</div>
+    <div class="pub-meta">
+      <b>S. Derya</b>, S.-C. Yu, H.-W. V. Young, E. A. Jorswieck, P.-H. Lin, S.-C. Lin<br>
+      Wireless and Optical Communications Conference (WOCC), Oct 2024 · Invited paper
+    </div>
+  </div>
+
+  <!-- ============ PROJECTS ============ -->
+  <h2>Projects</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Uncertainty Estimation for Agents</b></span>
+      <span class="date">Feb 2026 - Present</span>
+    </div>
+    <ul>
+      <li>Developing a failure-detection and uncertainty-estimation method for robotics and autonomous driving.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>2D Drag Editing Through Generative Models</b></span>
+      <span class="date">Nov 2025 - Feb 2026</span>
+    </div>
+    <ul>
+      <li>Tried to make the object movement abilities of text+image to image models better.</li>
+      <li>Made implementations through rotary positional embeddings and small fine-tuning with LoRA on a generated dataset.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>3D Editing Through Generative Models</b></span>
+      <span class="date">Jun 2025 - Nov 2025</span>
+    </div>
+    <ul>
+      <li>Worked on models like TRELLIS on how editing and personalization concepts can be implemented for similar models.</li>
+      <li>Managed environments with conda and venv; used asyncio for data processing.</li>
+      <li>Automated execution and setup with Bash, tmux, SLURM, and shell configuration.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>UNet with Ribbon Snake</b></span>
+      <span class="date">Nov 2024 - Jun 2025</span>
+    </div>
+    <ul>
+      <li>Built a UNet-based model to detect curvilinear structures with an improved loss function.</li>
+      <li>Designed a ribbon-snake loss that fits active contours to the predicted distance map, reducing discontinuities.</li>
+    </ul>
+  </div>
+
+  <!-- ============ TEACHING ============ -->
+  <h2>Teaching</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>INDR 252 — Applied Statistics</b> · Teaching Assistant</span>
+      <span class="date">Spring 2026</span>
+    </div>
+    <div class="meta">Koç University</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>CS 473 — Algorithms</b> · Teaching Assistant</span>
+      <span class="date">Fall 2025</span>
+    </div>
+    <div class="meta">Bilkent University</div>
+  </div>
+
+  <!-- ============ AWARDS ============ -->
+  <h2>Awards</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>University Entrance Exam (YKS)</b> — Rank 522 nationally</span>
+      <span class="date">Aug 2020</span>
+    </div>
+    <div class="meta">Top 0.02% in science / math, out of ~2.5 million students</div>
+  </div>
+
+</main>
+</body>
+</html>
