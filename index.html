@@ -201,22 +201,27 @@
     .entry, .entry::before{ transition:none; }
   }
 
-  /* ---------- quiet corner link ---------- */
-  .corner-link{
+  /* ---------- quiet corner links ---------- */
+  .corner-links{
     position:fixed;
     right:1.1rem;
     bottom:1rem;
+    display:flex;
+    gap:0.6em;
     font-family:var(--mono);
     font-size:0.68rem;
     letter-spacing:0.03em;
+    z-index:10;
+  }
+  .corner-links a{
     color:var(--rule);
     text-decoration:none;
     opacity:0.55;
     transition:opacity .2s ease, color .2s ease;
-    z-index:10;
   }
-  .corner-link:hover{ opacity:1; color:var(--accent); }
-  .corner-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; opacity:1; }
+  .corner-links a:hover{ opacity:1; color:var(--accent); }
+  .corner-links a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; opacity:1; }
+  .corner-links .sep{ color:var(--rule); opacity:0.4; }
 
   /* ---------- mobile ---------- */
   @media (max-width:560px){
@@ -408,7 +413,11 @@
 
 </main>
 
-<a href="workout.html" class="corner-link" aria-label="Workout log">log</a>
+<div class="corner-links">
+  <a href="workout.html" aria-label="Workout log">log</a>
+  <span class="sep">·</span>
+  <a href="countries.html" aria-label="Countries visited">map</a>
+</div>
 
 </body>
 </html>
