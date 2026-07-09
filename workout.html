@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Workout Log</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #fbfbf9;
+    --ink:       #1b1b1a;
+    --soft:      #41413c;
+    --muted:     #9a9a90;
+    --rule:      #e8e7e1;
+    --accent:    #2748a0;
+    --accent-bg: #2748a012;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.6;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:12vh 28px 16vh;
+  }
+
+  h1{
+    font-weight:500;
+    font-size:clamp(2.4rem, 6vw, 3.1rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin:0 0 1.1rem;
+  }
+  .intro{
+    font-size:1.05rem;
+    margin:0 0 1.2rem;
+    max-width:62ch;
+    color:var(--soft);
+  }
+
+  .back{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--muted);
+    text-decoration:none;
+    margin:0 0 1rem;
+  }
+  .back:hover{ color:var(--accent); }
+
+  h2{
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:0.76rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:3.1rem 0 1.1rem;
+    padding-bottom:0.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+
+  h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.15rem;
+    margin:2rem 0 0.6rem;
+  }
+
+  .item{ margin:0 0 1.5rem; }
+  .item-head{
+    display:flex;
+    align-items:baseline;
+    gap:1.2rem;
+  }
+  .item-head .role{ flex:1 1 auto; font-size:1.02rem; }
+  .item-head .role b{ font-weight:600; }
+  .item-head .date{
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    white-space:nowrap;
+    padding-top:0.2em;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:0.74rem;
+    color:var(--muted);
+    margin-top:0.25rem;
+    letter-spacing:0.01em;
+  }
+  .item ul{ list-style:none; margin:0.55rem 0 0; padding:0; }
+  .item li{
+    position:relative;
+    padding-left:1.25rem;
+    font-size:0.95rem;
+    color:var(--soft);
+    margin:0.32rem 0;
+  }
+  .item li::before{
+    content:"–";
+    position:absolute;
+    left:0.15rem;
+    color:var(--accent);
+  }
+  .item li b{ color:var(--ink); font-weight:600; }
+
+  .note{
+    font-size:0.95rem;
+    color:var(--soft);
+    margin:0.4rem 0 0;
+  }
+
+  .wrap > *{ opacity:0; transform:translateY(6px); animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards; }
+  .wrap > *:nth-child(1){ animation-delay:.02s; }
+  .wrap > *:nth-child(2){ animation-delay:.06s; }
+  .wrap > *:nth-child(3){ animation-delay:.10s; }
+  .wrap > *:nth-child(n+4){ animation-delay:.13s; }
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .wrap > *{ animation:none; opacity:1; transform:none; }
+  }
+
+  @media (max-width:560px){
+    body{ font-size:18px; }
+    .wrap{ padding:7vh 22px 11vh; }
+    .item-head{ flex-wrap:wrap; gap:0.2rem 1rem; }
+    .item-head .date{ flex-basis:100%; padding-top:0; }
+  }
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <a href="index.html" class="back">&larr; back</a>
+
+  <h1>Workout Log</h1>
+  <p class="intro">Current split and progression rules. Three sessions a week, rotating A / B / C.</p>
+
+  <!-- ============ WORKOUT A ============ -->
+  <h2>Workout A — Flat Bench Priority</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>1. Flat Bench</b></span>
+      <span class="date">Rest 3–4 min</span>
+    </div>
+    <ul>
+      <li><b>Warm-up:</b> empty bar × 10, 20 kg/side × 5 (easy), 25 kg/side × 2–3 (easy)</li>
+      <li><b>Working:</b> 27.5 kg/side × 4–6</li>
+      <li>25 kg/side × 6–8</li>
+      <li>22.5 kg/side × 8–10</li>
+      <li><b>Progression:</b> once the top set hits 6 reps and the back-off sets are in range, increase the top set by the smallest available increment.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>2. Incline Bench</b></span>
+      <span class="date">3 × 6–10 · Rest 2–3 min</span>
+    </div>
+    <ul>
+      <li>Use a weight where you finish around 2 RIR on the first two sets and 1 RIR on the last.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>3. Pull-ups</b></span>
+      <span class="date">3 × 6–10 · Rest 2–3 min</span>
+    </div>
+    <ul>
+      <li>If bodyweight is easy enough that you consistently get 10 reps, start adding 2.5–5 kg.</li>
+      <li>Try to stay in the 6–8 rep range once weighted.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>4. Machine Rows</b></span>
+      <span class="date">3 × 8–12 · Rest 2 min</span>
+    </div>
+    <div class="meta">Comfortable at 65 kg — start 67.5–70 kg</div>
+    <ul>
+      <li>Last set should feel like maybe one rep left.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>5. Rope Pushdowns</b></span>
+      <span class="date">3 × 10–15 · Rest 60–90 sec</span>
+    </div>
+    <div class="meta">Comfortable at 23 kg — start 25 kg</div>
+    <ul>
+      <li>If you easily reach 15 reps, increase next workout.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>6. Hanging Leg Raises</b></span>
+      <span class="date">3 × 10–15</span>
+    </div>
+  </div>
+
+  <!-- ============ WORKOUT B ============ -->
+  <h2>Workout B — Pull-up &amp; Incline Priority</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>1. Weighted Pull-ups</b></span>
+      <span class="date">4 × 4–8 · Rest 3 min</span>
+    </div>
+    <ul>
+      <li>Start with +2.5 kg. If you still get 8 reps comfortably, move to +5 kg.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>2. Incline Bench</b></span>
+      <span class="date">3 × 6–8 · Rest 3 min</span>
+    </div>
+    <ul>
+      <li>This should be your heavy incline day.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>3. Flat Bench</b></span>
+      <span class="date">2 × 8–10</span>
+    </div>
+    <ul>
+      <li>Around 80–85% of your heavy day. Purpose is technique and volume.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>4. Machine Rows</b></span>
+      <span class="date">70 kg · 3 × 8–12</span>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>5. Hammer Curls</b></span>
+      <span class="date">16 kg · 3 × 8–12</span>
+    </div>
+    <div class="meta">Currently 14–16 kg</div>
+    <ul>
+      <li>When you can do 12 reps on all sets, move up.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>6. Rear Delt Machine</b></span>
+      <span class="date">3 × 12–15</span>
+    </div>
+    <ul>
+      <li>Weight unknown yet — pick a load where the first set is about 15 reps, the last rep is difficult, but your shoulders don't shrug.</li>
+      <li>Don't chase heavy weight here.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>7. Cable Crunch</b></span>
+      <span class="date">31 kg · 3 × 12–15</span>
+    </div>
+    <ul>
+      <li>When you hit 15 comfortably, move up slightly.</li>
+    </ul>
+  </div>
+
+  <!-- ============ WORKOUT C ============ -->
+  <h2>Workout C — Legs + Conditioning</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Leg Press or Squat</b></span>
+      <span class="date">3 × 6–10</span>
+    </div>
+    <ul>
+      <li>Finish with 1–2 reps left.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Romanian Deadlift or Hamstring Curl</b></span>
+      <span class="date">3 × 8–12</span>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Calf Raises</b></span>
+      <span class="date">3 × 12–15</span>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Core</b></span>
+      <span class="date">choose one</span>
+    </div>
+    <ul>
+      <li>Ab wheel 3 × 8–12</li>
+      <li>Plank 3 × 45–60 sec</li>
+      <li>Hanging leg raises</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Heavy Bag</b></span>
+      <span class="date">4–6 rounds · 2–3 min · 60–90 sec rest</span>
+    </div>
+    <ul>
+      <li>Don't throw every punch at 100%.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Running</b></span>
+      <span class="date">once a week</span>
+    </div>
+    <ul>
+      <li>Easy pace: 20–30 min, or 5 km.</li>
+      <li>Avoid hard intervals the day before Workout A.</li>
+    </ul>
+  </div>
+
+  <!-- ============ PROGRESSION RULES ============ -->
+  <h2>Progression Rules</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Bench / Incline</b></span>
+    </div>
+    <ul>
+      <li>Stay in the prescribed rep range. When all working sets reach the top of the range with good form, increase weight by the smallest increment.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Pull-ups</b></span>
+    </div>
+    <ul>
+      <li>Once you can do 8 reps on all weighted sets, add another 2.5 kg.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Rows</b></span>
+    </div>
+    <ul>
+      <li>Add 2.5–5 kg once all three sets hit 12 reps.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Pushdowns / Curls</b></span>
+    </div>
+    <ul>
+      <li>Increase only after reaching the top of the rep range on every set.</li>
+    </ul>
+  </div>
+
+</main>
+</body>
+</html>

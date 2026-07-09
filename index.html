@@ -201,6 +201,23 @@
     .entry, .entry::before{ transition:none; }
   }
 
+  /* ---------- quiet corner link ---------- */
+  .corner-link{
+    position:fixed;
+    right:1.1rem;
+    bottom:1rem;
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    color:var(--rule);
+    text-decoration:none;
+    opacity:0.55;
+    transition:opacity .2s ease, color .2s ease;
+    z-index:10;
+  }
+  .corner-link:hover{ opacity:1; color:var(--accent); }
+  .corner-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; opacity:1; }
+
   /* ---------- mobile ---------- */
   @media (max-width:560px){
     body{ font-size:18px; }
@@ -368,5 +385,8 @@
   </div>
 
 </main>
+
+<a href="workout.html" class="corner-link" aria-label="Workout log">log</a>
+
 </body>
 </html>
