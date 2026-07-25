@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Workout Log</title>
+<title>Strength & Athleticism Program</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
   }
 
   .wrap{
-    max-width:700px;
+    max-width:760px;
     margin:0 auto;
     padding:12vh 28px 16vh;
   }
@@ -50,10 +50,11 @@
     letter-spacing:-0.02em;
     margin:0 0 1.1rem;
   }
+
   .intro{
     font-size:1.05rem;
     margin:0 0 1.2rem;
-    max-width:62ch;
+    max-width:65ch;
     color:var(--soft);
   }
 
@@ -65,6 +66,7 @@
     text-decoration:none;
     margin:0 0 1rem;
   }
+
   .back:hover{ color:var(--accent); }
 
   h2{
@@ -86,14 +88,34 @@
     margin:2rem 0 0.6rem;
   }
 
-  .item{ margin:0 0 1.5rem; }
+  .callout{
+    border:1px solid var(--rule);
+    background:var(--accent-bg);
+    padding:1rem 1.1rem;
+    margin:1.3rem 0;
+  }
+
+  .callout p{
+    margin:0.2rem 0;
+    color:var(--soft);
+    font-size:0.95rem;
+  }
+
+  .item{ margin:0 0 1.6rem; }
+
   .item-head{
     display:flex;
     align-items:baseline;
     gap:1.2rem;
   }
-  .item-head .role{ flex:1 1 auto; font-size:1.02rem; }
+
+  .item-head .role{
+    flex:1 1 auto;
+    font-size:1.02rem;
+  }
+
   .item-head .role b{ font-weight:600; }
+
   .item-head .date{
     flex:0 0 auto;
     font-family:var(--mono);
@@ -102,6 +124,7 @@
     white-space:nowrap;
     padding-top:0.2em;
   }
+
   .meta{
     font-family:var(--mono);
     font-size:0.74rem;
@@ -109,7 +132,13 @@
     margin-top:0.25rem;
     letter-spacing:0.01em;
   }
-  .item ul{ list-style:none; margin:0.55rem 0 0; padding:0; }
+
+  .item ul{
+    list-style:none;
+    margin:0.55rem 0 0;
+    padding:0;
+  }
+
   .item li{
     position:relative;
     padding-left:1.25rem;
@@ -117,13 +146,18 @@
     color:var(--soft);
     margin:0.32rem 0;
   }
+
   .item li::before{
     content:"–";
     position:absolute;
     left:0.15rem;
     color:var(--accent);
   }
-  .item li b{ color:var(--ink); font-weight:600; }
+
+  .item li b{
+    color:var(--ink);
+    font-weight:600;
+  }
 
   .note{
     font-size:0.95rem;
@@ -131,14 +165,27 @@
     margin:0.4rem 0 0;
   }
 
-  .wrap > *{ opacity:0; transform:translateY(6px); animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards; }
+  .wrap > *{
+    opacity:0;
+    transform:translateY(6px);
+    animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+
   .wrap > *:nth-child(1){ animation-delay:.02s; }
   .wrap > *:nth-child(2){ animation-delay:.06s; }
   .wrap > *:nth-child(3){ animation-delay:.10s; }
   .wrap > *:nth-child(n+4){ animation-delay:.13s; }
-  @keyframes rise{ to{ opacity:1; transform:none; } }
+
+  @keyframes rise{
+    to{ opacity:1; transform:none; }
+  }
+
   @media (prefers-reduced-motion: reduce){
-    .wrap > *{ animation:none; opacity:1; transform:none; }
+    .wrap > *{
+      animation:none;
+      opacity:1;
+      transform:none;
+    }
   }
 
   @media (max-width:560px){
@@ -155,330 +202,542 @@
 
   <a href="index.html" class="back">&larr; back</a>
 
-  <h1>Workout Log</h1>
-  <p class="intro">Current split and progression rules. Three sessions a week, rotating A / B / C.</p>
+  <h1>Strength & Athleticism Program</h1>
+
+  <p class="intro">
+    Three full-body sessions per week with incline bench and weighted pull-ups as the main priorities.
+    The program also develops lower-body strength, power, balance, grip, trunk stability and aerobic capacity.
+  </p>
+
+  <div class="callout">
+    <p><b>Assumption:</b> bench press loads are total weight including a 20 kg bar.</p>
+    <p><b>Main effort target:</b> finish most working sets with about 2 reps in reserve.</p>
+    <p><b>Training days:</b> Monday / Wednesday / Friday, or any schedule with at least one rest day between lifting sessions.</p>
+  </div>
+
+  <!-- ============ GENERAL RULES ============ -->
+  <h2>General Training Rules</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Reps in Reserve</b></span>
+      <span class="date">Most sets: 1–3 RIR</span>
+    </div>
+    <ul>
+      <li><b>2 RIR</b> means you could probably complete two more clean repetitions.</li>
+      <li>Do not deliberately grind or fail repetitions on the main lifts.</li>
+      <li>Stop the set if technique changes substantially.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Load Calibration</b></span>
+      <span class="date">Use during weeks 1–2</span>
+    </div>
+    <ul>
+      <li>If a working set finishes with <b>3 or more RIR</b>, increase the next set slightly.</li>
+      <li>If a working set finishes with <b>1–2 RIR</b>, keep the weight.</li>
+      <li>If you reach failure or lose technique, reduce the next set by 5–10%.</li>
+      <li>Machine weights are machine-specific. Record the machine and seat settings.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Pain Rule</b></span>
+    </div>
+    <ul>
+      <li>Muscular effort is expected. Sharp, increasing or joint-specific pain is not.</li>
+      <li>Modify the range of motion, grip or exercise if pain persists.</li>
+    </ul>
+  </div>
 
   <!-- ============ WORKOUT A ============ -->
-  <h2>Workout A — Flat Bench Priority</h2>
+  <h2>Workout A — Incline Strength + Squat</h2>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>1. Flat Bench</b></span>
-      <span class="date">Rest 3–4 min</span>
+      <span class="role"><b>General Warm-up</b></span>
+      <span class="date">6–8 min</span>
     </div>
     <ul>
-      <li><b>Warm-up:</b> empty bar × 10, 20 kg/side × 5, 25 kg/side × 2</li>
-      <li><b>Working:</b> 27.5 kg/side × 4–6</li>
-      <li>25 kg/side × 8</li>
-      <li>25 kg/side × 6–8</li>
+      <li>Easy bike, treadmill or rower: 3–4 min</li>
+      <li>Bodyweight squat × 10</li>
+      <li>Hip hinge × 10</li>
+      <li>Scapular pull-up × 6</li>
+      <li>Push-up × 8</li>
+      <li>Band pull-apart × 12–15</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>2. Incline Bench</b></span>
-      <span class="date">3 × 6–10 · Rest 3 min</span>
+      <span class="role"><b>1. Box Jump</b></span>
+      <span class="date">3 × 3 · Rest 60–90 sec</span>
     </div>
     <ul>
-      <li><b>Warm-up:</b> empty bar × 8, 15 kg/side × 5</li>
-      <li>Last set: about 1 rep in reserve.</li>
+      <li>Use a low or moderate box that you can land on quietly.</li>
+      <li>Stop if jump height or landing quality decreases.</li>
+      <li>This is power practice, not conditioning.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>3. Pull-ups</b></span>
-      <span class="date">3 × 6–10 · Rest 2–3 min</span>
+      <span class="role"><b>2. Incline Barbell Bench Press</b></span>
+      <span class="date">4 × 4–6 · Rest 3–4 min</span>
     </div>
+    <div class="meta">Working weight: 60 kg total</div>
     <ul>
-      <li><b>Warm-up:</b> bodyweight × 3</li>
-      <li>When you reach 10 reps comfortably, add 2.5–5 kg.</li>
+      <li><b>Warm-up:</b> 20 kg × 10, 40 kg × 5, 50 kg × 3, 55 kg × 1</li>
+      <li>Use the same bench angle each time, preferably about 25–35 degrees.</li>
+      <li>Target approximately 2 RIR.</li>
+      <li>If 60 kg is too difficult for 4 clean reps on every set, use 55–57.5 kg.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>4. Machine Row</b></span>
+      <span class="role"><b>3. Weighted Pull-ups</b></span>
+      <span class="date">4 × 4–6 · Rest 3 min</span>
+    </div>
+    <div class="meta">Working weight: +10 kg</div>
+    <ul>
+      <li><b>Warm-up:</b> scapular pull-ups × 6, bodyweight × 5, bodyweight × 3, +5 kg × 2</li>
+      <li>Use a controlled dead hang and no kicking.</li>
+      <li>If +10 kg gives 4 × 6 with clean reps and 1–2 RIR, move to +12.5 kg.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>4. Back Squat</b></span>
+      <span class="date">3 × 5 · Rest 3 min</span>
+    </div>
+    <div class="meta">Starting calibration weight: 50 kg</div>
+    <ul>
+      <li><b>Warm-up:</b> 20 kg × 8, 30 kg × 5, 40 kg × 3, 45 kg × 1</li>
+      <li>Use a depth you can control without losing balance or spinal position.</li>
+      <li>Target 2–3 RIR.</li>
+      <li>If 50 kg is extremely easy, increase to 55 kg.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>5. Machine Row</b></span>
       <span class="date">3 × 8–12 · Rest 2 min</span>
     </div>
     <div class="meta">Working weight: 70 kg</div>
     <ul>
-      <li><b>Warm-up:</b> 55 kg × 8</li>
+      <li><b>Warm-up:</b> 50 kg × 8, 60 kg × 4</li>
+      <li>Pause briefly with the handles close to your torso.</li>
+      <li>Avoid throwing your torso backward.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>5. Rope Pushdowns</b></span>
-      <span class="date">3 × 10–15 · Rest 60–90 sec</span>
-    </div>
-    <div class="meta">25 kg</div>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>6. Back Squat</b></span>
-      <span class="date">3 × 5 · Rest 3 min</span>
+      <span class="role"><b>6. Hamstring Curl</b></span>
+      <span class="date">2 × 10–15 · Rest 90 sec</span>
     </div>
     <ul>
-      <li><b>Warm-up:</b> empty bar × 10, 40 kg × 5</li>
-      <li>Choose a weight that leaves 1–2 reps in reserve.</li>
+      <li>Choose a load that leaves about 2 RIR.</li>
+      <li>Lower the weight under control.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>7. Hanging Leg Raises</b></span>
-      <span class="date">3 × 10–15</span>
+      <span class="role"><b>7. Farmer's Carry</b></span>
+      <span class="date">3 × 30–40 m · Rest 90 sec</span>
+    </div>
+    <div class="meta">Start with 24 kg in each hand</div>
+    <ul>
+      <li>Walk normally without leaning or rushing.</li>
+      <li>Increase weight only when grip and posture remain solid.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>8. Side Plank</b></span>
+      <span class="date">2 × 30–45 sec per side</span>
     </div>
   </div>
 
   <!-- ============ WORKOUT B ============ -->
-  <h2>Workout B — Pull-up Priority</h2>
+  <h2>Workout B — Bench + Hinge + Single-leg Strength</h2>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>1. Weighted Pull-ups</b></span>
-      <span class="date">4 × 4–8 · Rest 3 min</span>
+      <span class="role"><b>General Warm-up</b></span>
+      <span class="date">6–8 min</span>
     </div>
     <ul>
-      <li><b>Warm-up:</b> bodyweight × 5, bodyweight × 2, +5 kg × 1 (optional)</li>
-      <li>Start with +10 kg.</li>
+      <li>Easy bike, treadmill or rower: 3–4 min</li>
+      <li>Reverse lunge × 6 per side</li>
+      <li>Hip hinge × 10</li>
+      <li>Push-up × 8</li>
+      <li>Band row × 12</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>2. Incline Bench (Heavy)</b></span>
-      <span class="date">3 × 6–8 · Rest 3–4 min</span>
+      <span class="role"><b>1. Broad Jump</b></span>
+      <span class="date">3 × 3 · Rest 60–90 sec</span>
     </div>
     <ul>
-      <li><b>Warm-up:</b> empty bar × 10, 15 kg/side × 5</li>
+      <li>Jump for quality, not exhaustion.</li>
+      <li>Land softly and reset fully before each repetition.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>3. Flat Bench (Volume)</b></span>
-      <span class="date">2 × 8–10 · Rest 2–3 min</span>
+      <span class="role"><b>2. Flat Barbell Bench Press</b></span>
+      <span class="date">3 × 5–6 · Rest 3–4 min</span>
     </div>
-    <div class="meta">25 kg/side</div>
+    <div class="meta">Working weight: 62.5–65 kg total</div>
     <ul>
-      <li>No warm-up needed after incline.</li>
+      <li><b>Warm-up:</b> 20 kg × 10, 40 kg × 5, 52.5 kg × 3, 57.5–60 kg × 1</li>
+      <li>Start at 62.5 kg if 65 kg would be close to failure.</li>
+      <li>Use safeties or a competent spotter.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>4. Seated Dumbbell Shoulder Press</b></span>
-      <span class="date">3 × 8–12 · Rest 2 min</span>
-    </div>
-    <div class="meta">Start around 12–14 kg dumbbells</div>
-    <ul>
-      <li>Increase when all sets reach 12 reps.</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>5. Romanian Dumbbell Deadlift</b></span>
+      <span class="role"><b>3. Dumbbell Romanian Deadlift</b></span>
       <span class="date">3 × 8–10 · Rest 2–3 min</span>
     </div>
-    <div class="meta">Start around 20–24 kg dumbbells</div>
+    <div class="meta">Start with 20 kg in each hand</div>
     <ul>
-      <li>Control the lowering phase (2–3 seconds).</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>6. Machine Row</b></span>
-      <span class="date">3 × 8–12</span>
-    </div>
-    <div class="meta">70 kg</div>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>7. Hammer Curls</b></span>
-      <span class="date">3 × 8–12</span>
-    </div>
-    <div class="meta">16 kg</div>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>8. Dumbbell Reverse Fly</b></span>
-      <span class="date">3 × 12–15</span>
-    </div>
-    <div class="meta">Start with 4–6 kg dumbbells</div>
-    <ul>
-      <li>Slow and controlled.</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>9. Cable Crunch</b></span>
-      <span class="date">3 × 12–15</span>
-    </div>
-    <div class="meta">31 kg</div>
-  </div>
-
-  <!-- ============ WORKOUT C ============ -->
-  <h2>Workout C — Incline Priority + Legs</h2>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>1. Incline Bench</b></span>
-      <span class="date">3 × 4–6 · Rest 3–4 min</span>
-    </div>
-    <ul>
-      <li><b>Warm-up:</b> empty bar × 10, 15 kg/side × 5</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>2. Flat Bench</b></span>
-      <span class="date">2 × 8</span>
-    </div>
-    <div class="meta">25 kg/side</div>
-    <ul>
-      <li>Easy technique work.</li>
-    </ul>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>3. Back Squat</b></span>
-      <span class="date">3 × 8 · Rest 3 min</span>
-    </div>
-    <ul>
-      <li><b>Warm-up:</b> empty bar × 10, 40 kg × 5</li>
+      <li><b>Warm-up:</b> bodyweight hinge × 10, 12 kg × 8, 16 kg × 5</li>
+      <li>Push the hips backward and keep the dumbbells close to your legs.</li>
+      <li>Stop before your lower back begins to round.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
       <span class="role"><b>4. Bulgarian Split Squat</b></span>
-      <span class="date">3 × 8–10 per leg</span>
+      <span class="date">3 × 8 per leg · Rest 2 min</span>
     </div>
-    <div class="meta">Start with 12–16 kg dumbbells</div>
+    <div class="meta">Start with 10–12 kg in each hand</div>
+    <ul>
+      <li><b>Warm-up:</b> bodyweight × 6 per leg</li>
+      <li>Use 8–10 kg if balance limits your technique.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>5. Machine Row</b></span>
+      <span class="date">3 × 8–12 · Rest 2 min</span>
+    </div>
+    <div class="meta">Working weight: 70 kg</div>
+    <ul>
+      <li><b>Warm-up:</b> 50 kg × 8</li>
+      <li>Use a different comfortable grip from Workout A if available.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>6. Seated Dumbbell Shoulder Press</b></span>
+      <span class="date">2–3 × 8–10 · Rest 2 min</span>
+    </div>
+    <div class="meta">Start with 12 kg in each hand</div>
+    <ul>
+      <li><b>Warm-up:</b> 6–8 kg × 8</li>
+      <li>Use a neutral or slightly angled grip if it feels better on your shoulders.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>7. Rope Pushdown</b></span>
+      <span class="date">2 × 10–15 · Rest 60–90 sec</span>
+    </div>
+    <div class="meta">Working weight: about 25 kg</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>8. Hammer Curl</b></span>
+      <span class="date">2 × 8–12 · Rest 90 sec</span>
+    </div>
+    <div class="meta">Start with 14 kg in each hand</div>
+    <ul>
+      <li>Use 16 kg only if you can avoid swinging.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>9. Pallof Press</b></span>
+      <span class="date">2 × 10–12 per side</span>
+    </div>
+    <ul>
+      <li>Pause briefly with the arms extended.</li>
+      <li>Do not allow the torso to rotate.</li>
+    </ul>
+  </div>
+
+  <!-- ============ WORKOUT C ============ -->
+  <h2>Workout C — Pull-up Volume + Incline Volume + Legs</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>General Warm-up</b></span>
+      <span class="date">6–8 min</span>
+    </div>
+    <ul>
+      <li>Easy bike, treadmill or rower: 3–4 min</li>
+      <li>Bodyweight squat × 10</li>
+      <li>Scapular pull-up × 6</li>
+      <li>Push-up × 8</li>
+      <li>Low pogo jumps × 15</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>1. Low Pogo Jumps</b></span>
+      <span class="date">2 × 15–20 · Rest 60 sec</span>
+    </div>
+    <ul>
+      <li>Keep contacts light and springy.</li>
+      <li>Stop if the movement becomes heavy or slow.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>2. Weighted Pull-ups — Volume</b></span>
+      <span class="date">3 × 6–8 · Rest 2.5–3 min</span>
+    </div>
+    <div class="meta">Working weight: +5 kg</div>
+    <ul>
+      <li><b>Warm-up:</b> bodyweight × 5, bodyweight × 3, +2.5 kg × 2</li>
+      <li>Use bodyweight if elbows or shoulders have not recovered.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>3. Incline Barbell Bench Press — Volume</b></span>
+      <span class="date">3 × 6–8 · Rest 2.5–3 min</span>
+    </div>
+    <div class="meta">Working weight: 55 kg total</div>
+    <ul>
+      <li><b>Warm-up:</b> 20 kg × 10, 40 kg × 5, 50 kg × 2</li>
+      <li>Use the same angle and grip as Workout A.</li>
+      <li>Keep approximately 2 RIR.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>4. Back Squat — Volume</b></span>
+      <span class="date">3 × 6–8 · Rest 3 min</span>
+    </div>
+    <div class="meta">Starting calibration weight: 45 kg</div>
+    <ul>
+      <li><b>Warm-up:</b> 20 kg × 8, 35 kg × 5</li>
+      <li>Keep this session about 5–10 kg lighter than Workout A.</li>
+    </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
       <span class="role"><b>5. Hamstring Curl</b></span>
-      <span class="date">3 × 10–12</span>
+      <span class="date">3 × 10–12 · Rest 90 sec</span>
     </div>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>6. Standing Calf Raises</b></span>
-      <span class="date">3 × 12–15</span>
+      <span class="role"><b>6. Dumbbell Reverse Fly</b></span>
+      <span class="date">2 × 12–15 · Rest 60–90 sec</span>
     </div>
-  </div>
-
-  <div class="item">
-    <div class="item-head">
-      <span class="role"><b>7. Farmer's Carries</b></span>
-      <span class="date">3 rounds · Rest 90 sec</span>
-    </div>
-    <div class="meta">Start with 24–30 kg dumbbells in each hand</div>
+    <div class="meta">Start with 4 kg in each hand</div>
     <ul>
-      <li>Walk 30–40 m.</li>
+      <li>Use slow, controlled repetitions without swinging.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>8. Ab Wheel (or Plank)</b></span>
-      <span class="date">choose one</span>
+      <span class="role"><b>7. Standing Calf Raise</b></span>
+      <span class="date">3 × 10–15 · Rest 90 sec</span>
     </div>
     <ul>
-      <li>Ab wheel 3 × 8–12</li>
-      <li>Plank 3 × 45–60 sec</li>
+      <li>Pause briefly at the bottom and top.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>9. Heavy Bag</b></span>
-      <span class="date">4–6 rounds · 2–3 min · 60–90 sec rest</span>
+      <span class="role"><b>8. Ab Wheel</b></span>
+      <span class="date">3 × 6–10 · Rest 90 sec</span>
     </div>
     <ul>
-      <li>About 70–80% effort.</li>
+      <li>Use only the range you can control without excessive lower-back extension.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Running</b></span>
-      <span class="date">once a week</span>
+      <span class="role"><b>9. Heavy Bag — Optional</b></span>
+      <span class="date">4 × 2 min · Rest 60–90 sec</span>
     </div>
     <ul>
-      <li>Easy pace: 20–30 min, or 5 km at a conversational pace.</li>
-      <li>Avoid hard runs the day before Workout A if possible.</li>
+      <li>Use approximately 60–70% effort.</li>
+      <li>Focus on clean technique, footwork and breathing.</li>
+      <li>Skip it if recovery is poor or the lifting session was unusually difficult.</li>
     </ul>
   </div>
 
-  <!-- ============ PROGRESSION RULES ============ -->
+  <!-- ============ CONDITIONING ============ -->
+  <h2>Conditioning & Athletic Work</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Easy Run</b></span>
+      <span class="date">1 × per week</span>
+    </div>
+    <ul>
+      <li>25–40 minutes at a conversational pace.</li>
+      <li>Best placed on Tuesday or Saturday.</li>
+      <li>Avoid hard running the day before Workout A.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Optional Easy Cardio</b></span>
+      <span class="date">1 × 30–45 min</span>
+    </div>
+    <ul>
+      <li>Brisk walking, cycling, rowing or easy swimming.</li>
+      <li>Keep the effort easy enough that it does not affect lifting recovery.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Short Sprint Introduction</b></span>
+      <span class="date">After 4–6 weeks of easy running</span>
+    </div>
+    <ul>
+      <li>Optional: 4–6 accelerations of 10–15 seconds.</li>
+      <li>Walk 90–120 seconds between efforts.</li>
+      <li>Begin at about 70–80% speed, not maximum effort.</li>
+    </ul>
+  </div>
+
+  <!-- ============ PROGRESSION ============ -->
   <h2>Progression Rules</h2>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Main Lifts</b></span>
-      <span class="date">Bench, Incline, Weighted Pull-ups</span>
+      <span class="role"><b>Incline Bench — Strength Day</b></span>
     </div>
     <ul>
-      <li>Stay in the target rep range. Increase weight only when you reach the top of the rep range with good form.</li>
+      <li>Start with 60 kg for 4 × 4–6.</li>
+      <li>When you achieve 6, 6, 6, 6 with clean form and at least 1 RIR, increase to 62.5 kg.</li>
+      <li>After increasing, return to about 4 repetitions per set.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Rows</b></span>
+      <span class="role"><b>Incline Bench — Volume Day</b></span>
     </div>
     <ul>
-      <li>Increase when you reach 3 × 12.</li>
+      <li>Start with 55 kg for 3 × 6–8.</li>
+      <li>When you complete 3 × 8 with about 2 RIR, increase to 57.5 kg.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Arms</b></span>
+      <span class="role"><b>Weighted Pull-ups — Strength Day</b></span>
     </div>
     <ul>
-      <li>Increase when all sets hit the top of the rep range.</li>
+      <li>Start with +10 kg for 4 × 4–6.</li>
+      <li>When you complete 4 × 6 cleanly, increase to +12.5 kg.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Reverse Flys</b></span>
+      <span class="role"><b>Weighted Pull-ups — Volume Day</b></span>
     </div>
     <ul>
-      <li>Increase only when you can complete 15 clean reps without swinging.</li>
+      <li>Start with +5 kg for 3 × 6–8.</li>
+      <li>When you complete 3 × 8 cleanly, increase to +7.5 kg.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Romanian Deadlifts</b></span>
+      <span class="role"><b>Flat Bench</b></span>
     </div>
     <ul>
-      <li>Increase when you reach 3 × 10 with solid form and a good hamstring stretch.</li>
+      <li>When you complete 3 × 6 with about 2 RIR, add 2.5 kg.</li>
     </ul>
   </div>
 
   <div class="item">
     <div class="item-head">
-      <span class="role"><b>Squats</b></span>
+      <span class="role"><b>Squat</b></span>
     </div>
     <ul>
-      <li>Increase by 2.5–5 kg once all sets are completed with 1–2 reps still in reserve.</li>
+      <li>If the final set has 3 or more RIR, add 5 kg next time.</li>
+      <li>If the final set has 1–2 RIR, add 2.5 kg next time.</li>
+      <li>If depth or technique deteriorates, repeat or reduce the load.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Rows & Accessories</b></span>
+    </div>
+    <ul>
+      <li>Increase only after every set reaches the top of the repetition range.</li>
+      <li>Use the smallest practical increase.</li>
+    </ul>
+  </div>
+
+  <!-- ============ DELOAD ============ -->
+  <h2>Deload & Recovery</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Use a Deload When Needed</b></span>
+      <span class="date">Usually every 5–8 weeks</span>
+    </div>
+    <ul>
+      <li>Performance declines for two consecutive sessions.</li>
+      <li>Normal working weights feel unusually heavy.</li>
+      <li>Joint irritation accumulates.</li>
+      <li>Sleep, motivation or recovery noticeably worsens.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <span class="role"><b>Deload Method</b></span>
+    </div>
+    <ul>
+      <li>Reduce working sets by about 50%.</li>
+      <li>Reduce main-lift loads by 5–10%.</li>
+      <li>Keep the same exercises but avoid difficult repetitions.</li>
     </ul>
   </div>
 
@@ -487,19 +746,21 @@
 
   <div class="item">
     <ul>
-      <li><b>Day 1:</b> Workout A</li>
-      <li><b>Day 2:</b> Rest</li>
-      <li><b>Day 3:</b> Workout B</li>
-      <li><b>Day 4:</b> Rest</li>
-      <li><b>Day 5:</b> Workout C</li>
-      <li><b>Day 6:</b> Rest</li>
-      <li>Repeat</li>
+      <li><b>Monday:</b> Workout A</li>
+      <li><b>Tuesday:</b> Easy run or rest</li>
+      <li><b>Wednesday:</b> Workout B</li>
+      <li><b>Thursday:</b> Rest or easy walking</li>
+      <li><b>Friday:</b> Workout C</li>
+      <li><b>Saturday:</b> Optional easy cardio</li>
+      <li><b>Sunday:</b> Rest</li>
     </ul>
   </div>
 
+  <div class="callout">
+    <p><b>Primary performance markers:</b> incline bench, weighted pull-up, squat, Romanian deadlift, jump quality and easy-run capacity.</p>
+    <p>Run the program for 6–8 weeks before making major changes. Record every working set, load, repetitions and estimated RIR.</p>
+  </div>
+
 </main>
-<!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31553e9436e3437e83a3e649b5f9812c"}'></script>
-<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
