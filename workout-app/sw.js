@@ -1,4 +1,4 @@
-const CACHE = 'workout-app-v1';
+const CACHE = 'workout-app-v2';
 const ASSETS = [
   './',
   './index.html',

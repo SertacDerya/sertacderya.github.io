@@ -706,8 +706,79 @@ function renderHistory() {
       <span>Sound</span>
       <button class="switch ${store.settings.sound ? 'on' : ''}" data-action="toggle-sound"></button>
     </div>
+    ${sessions.length ? `
+      <div class="export-box">
+        <div class="export-title">Move to the iOS app</div>
+        <p class="tab-sub">Copies all ${sessions.length} logged workouts. Then open the new app → Settings → Import from old web app → Paste.</p>
+        <button class="btn-primary" data-action="export-copy">Copy workout data</button>
+        <button class="btn-secondary" data-action="export-share">Share / save as file</button>
+      </div>` : ''}
     ${sessions.length ? '<button class="btn-danger" data-action="clear-history">Clear all history</button>' : ''}
   `;
+}
+
+/* ============================================================
+   EXPORT (for the native iOS app)
+   ============================================================ */
+
+function buildExport() {
+  const sessions = store.history.map((s) => {
+    const w = WORKOUTS[s.workoutId] || { title: s.workoutId, exercises: [] };
+    const entries = Object.entries(s.entries || s.progress || {});
+    const exercises = entries.map(([id, arr]) => {
+      const exIndex = parseInt(id.split('-')[1], 10);
+      const ex = w.exercises[exIndex] || { name: id, mode: 'weight' };
+      return {
+        order: exIndex,
+        name: ex.name,
+        mode: ex.mode,
+        weightLabel: ex.weightLabel || 'kg',
+        sets: arr.filter((x) => !x.skipped).map((d) => ({
+          weight: d.weight ?? null,
+          reps: d.reps ?? null,
+          rir: d.rir != null ? Number(d.rir) : null,
+          durationSec: d.durationSec ?? null,
+        })),
+      };
+    }).filter((e) => e.sets.length).sort((a, b) => a.order - b.order);
+    return { workoutId: s.workoutId, workoutTitle: w.title, date: s.date, exercises };
+  });
+  return JSON.stringify({ format: 'workoutapp-export', version: 1, exportedAt: new Date().toISOString(), sessions });
+}
+
+async function exportCopy() {
+  const json = buildExport();
+  try {
+    await navigator.clipboard.writeText(json);
+    showToast('Copied — paste it in the iOS app');
+  } catch (e) {
+    showExportFallback(json);
+  }
+}
+
+async function exportShare() {
+  const json = buildExport();
+  const file = new File([json], `workouts-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Workout export' });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  showExportFallback(json);
+}
+
+function showExportFallback(json) {
+  const box = document.createElement('textarea');
+  box.className = 'export-fallback';
+  box.value = json;
+  box.readOnly = true;
+  $('.export-box').appendChild(box);
+  box.focus();
+  box.select();
+  showToast('Select all and copy the text');
 }
 
 /* ============================================================
@@ -807,6 +878,12 @@ document.addEventListener('click', (e) => {
       store.settings.sound = !store.settings.sound;
       saveStore();
       renderHistory();
+      break;
+    case 'export-copy':
+      exportCopy();
+      break;
+    case 'export-share':
+      exportShare();
       break;
     case 'clear-history':
       if (confirm('Delete all logged workout history? This cannot be undone.')) {
