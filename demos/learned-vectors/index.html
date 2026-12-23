@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing words with learned vectors in a robot policy · Sertaç Derya</title>
+<meta name="description" content="Success of a frozen robot policy on 14 new tasks, given the written instruction or 16 learned vectors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  .input{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; min-height:76px; margin:0 0 0.9rem; }
+  .input span{ font-size:1.25rem; line-height:1; padding:0.42rem 0.55rem; background:#fff; border:1px solid var(--rule); border-radius:4px; animation:in .35s both; }
+  .input i{ width:22px; height:38px; border-radius:3px; animation:in .35s both; }
+  @keyframes in{ from{ opacity:0; transform:translateY(-8px); } }
+  .switch{ display:flex; justify-content:center; margin-bottom:1.2rem; }
+  .switch .btn{ font-size:0.84rem; min-width:9.5rem; }
+  .switch .btn:first-child{ border-radius:5px 0 0 5px; } .switch .btn:last-child{ border-radius:0 5px 5px 0; margin-left:-1px; }
+
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:760px; margin-inline:auto; }
+  .clip{ position:relative; border-radius:6px; overflow:hidden; background:#ddd; aspect-ratio:1; }
+  .clip video{ width:100%; height:100%; display:block; object-fit:cover; transition:filter .5s, opacity .5s; }
+  .pair figure{ transition:opacity .5s; }
+  .pair .off video{ filter:grayscale(1) brightness(.75); opacity:.5; }
+  .clip b{ position:absolute; left:0.8rem; top:0.45rem; color:#fff; font-weight:500; font-size:clamp(1.9rem,6vw,3.4rem); line-height:1.1; letter-spacing:-0.02em; text-shadow:0 1px 16px #000c; font-variant-numeric:tabular-nums; }
+  .src{ position:absolute; right:0.6rem; bottom:0.45rem; font:normal 0.68rem var(--mono); color:#ffffffc8; text-shadow:0 0 6px #000; }
+  .pair figcaption{ font-size:1.02rem; line-height:1.35; margin-top:0.6rem; text-wrap:balance; }
+  .pair figcaption small{ display:block; font-family:var(--mono); font-size:0.72rem; color:var(--muted); margin-bottom:0.15rem; }
+
+  .chart{ display:grid; grid-template-columns:repeat(14,1fr); gap:2px; height:200px; max-width:760px; margin:1.6rem auto 0; border-bottom:1px solid var(--ink); position:relative; }
+  .chart button{ position:relative; border-radius:4px 4px 0 0; }
+  .chart button:hover, .chart button[aria-pressed="true"]{ background:var(--accent-bg); }
+  .chart i{ position:absolute; left:50%; bottom:calc(var(--v)*88%); width:16px; height:16px; margin:0 0 -8px -8px; border-radius:50%; background:#b9b8b0; transition:bottom .8s cubic-bezier(.3,1.3,.5,1), background-color .4s; transition-delay:calc(var(--k)*28ms); }
+  .chart i::after{ content:""; position:absolute; left:7px; top:16px; width:2px; height:230px; background:currentColor; opacity:.18; }
+  .vec .chart i{ background:var(--accent); color:var(--accent); }
+  .chart{ overflow:hidden; }
+  .chart button[aria-pressed="true"] i{ outline:3px solid #2748a033; }
+  @media (max-width:640px){ .pair{ gap:0.6rem; } .pair figcaption{ font-size:0.92rem; } .input span{ font-size:1.02rem; padding:0.36rem 0.42rem; } .input i{ width:14px; height:32px; } .input{ gap:4px; min-height:92px; } .chart i{ width:12px; height:12px; margin:0 0 -6px -6px; } .chart i::after{ left:5px; top:12px; } }
+  @media (prefers-reduced-motion:reduce){ .input span,.input i{ animation:none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="col">
+    <p class="back"><a href="../../">← Sertaç Derya</a></p>
+    <h1>Replacing words with learned vectors in a robot policy</h1>
+    <p class="lede">The robot policy is frozen. Its input is either the written instruction or 16 vectors fitted to the task.</p>
+  </div>
+
+  <section id="demo" aria-label="Demo">
+    <div class="input" id="input" aria-live="polite"></div>
+    <div class="switch" role="group" aria-label="What the robot is given">
+      <button class="btn" id="b-words" aria-pressed="true">words</button>
+      <button class="btn" id="b-vec" aria-pressed="false">16 learned vectors</button>
+    </div>
+    <div class="pair">
+      <figure id="f-ask"><div class="clip"><video id="v-ask" muted loop playsinline autoplay></video><b id="pct">0%</b><em class="src">human demo</em></div>
+        <figcaption><small>requested task</small><span id="t-ask"></span></figcaption></figure>
+      <figure id="f-hab"><div class="clip"><video id="v-hab" muted loop playsinline autoplay></video><em class="src">human demo</em></div>
+        <figcaption><small>training task in this scene</small><span id="t-hab"></span></figcaption></figure>
+    </div>
+    <div class="chart" id="chart" role="group" aria-label="Success on 14 new tasks. Choose one."></div>
+    <p class="cap" style="max-width:760px;margin-inline:auto">Success rate on 14 new tasks. Click a dot to change the task.</p>
+  </section>
+
+  <div class="col">
+    <h2>Comparison with LoRA</h2>
+    <p class="say">Success on six new tasks, and the change on tasks the policy could already do.</p>
+    <div class="rows">
+      <div class="rowx hot"><span>vectors, new tasks</span><i style="width:65%"></i><b>65%</b></div>
+      <div class="rowx"><span>LoRA, new tasks</span><i style="width:87%"></i><b>87%</b></div>
+      <div class="rowx hot" style="margin-top:.7rem"><span>vectors, old tasks</span><i style="width:1px"></i><b>0</b></div>
+      <div class="rowx"><span>LoRA, old tasks</span><i style="width:18%;background:#b4543a"></i><b>−18</b></div>
+    </div>
+
+    <h2>Limitation</h2>
+    <p class="say">The vectors are fitted separately for each task. I don't have a good way to get them from the words yet.</p>
+
+    <details>
+      <summary>details</summary>
+      <ul>
+        <li>The policy is π0.5 fine-tuned on LIBERO, tested in simulation.</li>
+        <li>The vectors and the LoRA are fitted on 50 demonstrations per task.</li>
+        <li>The tasks are new, but their scenes are in the training data.</li>
+        <li>150 tries per task with vectors, 50 with words.</li>
+        <li>On eight of these tasks, vectors from a different task reach 19%.</li>
+        <li>On the same eight tasks, vectors fitted on the base model (not trained on LIBERO) reach 44%, compared to 82% here. So the vectors add some of the skill themselves.</li>
+        <li>With words, the policy often does the training task of the scene: 41–100% of tries on the six tasks I checked.</li>
+        <li>MolmoAct2 and GR00T N1.7 show about half the effect. On RoboCasa the vectors did not help.</li>
+        <li>The clips are human demonstrations from <a href="https://libero-project.github.io/">LIBERO</a>, not policy rollouts. They are mirrored so that left is left.</li>
+        <li>The drawn vectors are only an illustration.</li>
+      </ul>
+    </details>
+    <p class="next"><a href="../../#demos">← all demos</a><a href="../dust3r-heads/">DUSt3R heads →</a></p>
+  </div>
+</main>
+
+<script>
+/* To show real policy rollouts instead of human demos, drop mp4s in media/ and list them here, e.g.
+   69: { words: 'words-69.mp4', vectors: 'vectors-69.mp4' } */
+const ROLLOUTS = {};
+
+const HABIT = {
+  s3: 'turn on the stove and put the moka pot on it', s4: 'put the bowl in the bottom drawer and close it',
+  s6: 'put the yellow mug in the microwave and close it', s8: 'put both moka pots on the stove',
+  l5: 'white mug on the left plate, yellow mug on the right', l6: 'white mug on the plate, pudding to its right',
+  st: 'put the book in the back compartment' };
+// [LIBERO-90 task, instruction, scene, success with words, success with vectors]
+const TASKS = [
+  [71, 'put the red mug on the plate', 'l6', 0, .95], [69, 'put the pudding to the left of the plate', 'l6', 0, .75],
+  [65, 'put the red mug on the left plate', 'l5', 0, .95], [66, 'put the red mug on the right plate', 'l5', 0, .94],
+  [26, 'put the wine bottle in the bottom drawer', 's4', .06, .91], [23, 'close the bottom drawer and open the top one', 's4', 0, .56],
+  [39, 'turn off the stove', 's8', 0, .95], [34, 'put the yellow mug in front of the white mug', 's6', 0, .79],
+  [18, 'put the frying pan on the stove', 's3', 0, .67], [21, 'turn on the stove and put the frying pan on it', 's3', 0, .57],
+  [74, 'put the book in the left compartment', 'st', 0, .83], [73, 'put the book in the front compartment', 'st', 0, .59],
+  [76, 'put the yellow mug to the right of the caddy', 'st', 0, .64], [75, 'put the book in the right compartment', 'st', 0, .21] ];
+
+const $ = id => document.getElementById(id);
+let cur = 0, vec = false, shown = 0, raf = 0;
+const chart = $('chart');
+TASKS.forEach((t, k) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t[1]); b.title = t[1];
+  b.innerHTML = `<i style="--v:0;--k:${k}"></i>`; b.onclick = () => { cur = k; draw(true); }; chart.append(b);
+});
+function play(v, src) { if (v.dataset.src === src) return; v.dataset.src = src; v.src = 'media/' + src; v.play().catch(() => {}); }
+function count(to) {
+  cancelAnimationFrame(raf); const from = shown, t0 = performance.now();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; $('pct').textContent = Math.round(to * 100) + '%'; return; }
+  const f = t => { const k = Math.min(1, (t - t0) / 700); shown = from + (to - from) * (1 - (1 - k) ** 3); $('pct').textContent = Math.round(shown * 100) + '%'; if (k < 1) raf = requestAnimationFrame(f); };
+  raf = requestAnimationFrame(f);
+}
+function draw(input) {
+  const [id, ask, sc, w, v] = TASKS[cur], r = ROLLOUTS[id];
+  document.body.classList.toggle('vec', vec);
+  $('b-words').setAttribute('aria-pressed', !vec); $('b-vec').setAttribute('aria-pressed', vec);
+  $('f-ask').classList.toggle('off', !vec); $('f-hab').classList.toggle('off', vec);
+  play($('v-ask'), (r && r.vectors) || `asked-${id}.mp4`); play($('v-hab'), (r && r.words) || `trained-${sc}.mp4`);
+  $('t-ask').textContent = ask; $('t-hab').textContent = HABIT[sc]; count(vec ? v : w);
+  [...chart.children].forEach((b, k) => { b.setAttribute('aria-pressed', k === cur); b.firstChild.style.setProperty('--v', TASKS[k][vec ? 4 : 3]); });
+  if (!input) return;
+  const box = $('input'); box.textContent = '';
+  if (!vec) ask.split(' ').forEach((s, i) => { const e = document.createElement('span'); e.textContent = s; e.style.animationDelay = i * 25 + 'ms'; box.append(e); });
+  else for (let i = 0; i < 16; i++) { // drawn, not the real values: a vector has 2,048 numbers
+    const e = document.createElement('i'), h = n => (Math.sin((id * 7 + i * 13 + n * 31) * 12.9898) * 43758.5453 % 1 + 1) % 1;
+    e.style.background = `linear-gradient(${[0, 1, 2, 3, 4, 5].map(n => { const c = `hsl(${222 + h(n) * 26} ${45 + h(n + 9) * 30}% ${28 + h(n + 20) * 56}%)`; return `${c} ${n * 16.67}% ${(n + 1) * 16.67}%`; }).join(',')})`;
+    e.style.animationDelay = i * 22 + 'ms'; box.append(e); }
+}
+$('b-words').onclick = () => { vec = false; draw(true); };
+$('b-vec').onclick = () => { vec = true; draw(true); };
+draw(true);
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "31553e9436e3437e83a3e649b5f9812c"}'></script>
+</body>
+</html>
